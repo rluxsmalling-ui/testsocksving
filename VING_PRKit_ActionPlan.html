@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VING PR Kit — Action Plan 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #0D1B2A;
+    --navy2: #132233;
+    --blue: #1A3A5C;
+    --accent: #C8FF00;
+    --accent2: #00D4FF;
+    --white: #FFFFFF;
+    --gray: #8A9BB0;
+    --gray-light: #1E2F42;
+    --red: #FF4444;
+    --green: #00E87A;
+    --orange: #FF8C00;
+    --purple: #9B59FF;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(135deg, #0D1B2A 0%, #132233 50%, #1A3A5C 100%);
+    padding: 60px 48px 40px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(200,255,0,0.2);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(200,255,0,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(200,255,0,0.15);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    color: var(--gray);
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 32px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+  .stat-num {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* NAV TABS */
+  .tabs {
+    display: flex;
+    gap: 0;
+    background: var(--navy2);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    overflow-x: auto;
+    padding: 0 48px;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--gray);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 16px 20px;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .tab-btn:hover { color: var(--white); }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* CONTENT PANELS */
+  .panel { display: none; padding: 48px; }
+  .panel.active { display: block; }
+
+  /* SECTION HEADERS */
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+  }
+  .section-desc {
+    color: var(--gray);
+    font-size: 13px;
+    margin-bottom: 36px;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+
+  /* PHASE TIMELINE */
+  .phase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 40px;
+  }
+  .phase-card {
+    background: var(--navy2);
+    padding: 28px;
+    position: relative;
+    transition: background 0.2s;
+  }
+  .phase-card:hover { background: #1a2d42; }
+  .phase-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 16px;
+  }
+  .phase-date {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .phase-name {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .phase-tasks {
+    list-style: none;
+  }
+  .phase-tasks li {
+    font-size: 12px;
+    color: var(--gray);
+    padding: 4px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .phase-tasks li::before {
+    content: '→';
+    color: var(--accent);
+    font-size: 11px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* KIT CONTENTS */
+  .kit-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+  .kit-box {
+    background: var(--navy2);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .kit-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .kit-box.black::before { background: linear-gradient(90deg, #333, #666); }
+  .kit-box.white::before { background: linear-gradient(90deg, #fff, #ccc); }
+  .kit-box-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    opacity: 0.6;
+  }
+  .kit-box-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 20px;
+  }
+  .item-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .item-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+  }
+  .item-icon {
+    width: 28px; height: 28px;
+    background: rgba(200,255,0,0.1);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  /* CHECKLIST */
+  .checklist-group { margin-bottom: 32px; }
+  .checklist-group-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(200,255,0,0.2);
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    cursor: pointer;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .checkbox {
+    width: 18px; height: 18px;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    margin-top: 1px;
+  }
+  .check-item.done .checkbox {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .check-item.done .checkbox::after { content: '✓'; font-size: 11px; color: #000; font-weight: 800; }
+  .check-item.done .check-text { opacity: 0.45; text-decoration: line-through; }
+  .check-text {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .check-sub {
+    font-size: 11px;
+    color: var(--gray);
+    margin-top: 2px;
+  }
+  .badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+  .badge.urgent { background: rgba(255,68,68,0.2); color: var(--red); border: 1px solid rgba(255,68,68,0.3); }
+  .badge.soon { background: rgba(255,140,0,0.2); color: var(--orange); border: 1px solid rgba(255,140,0,0.3); }
+  .badge.later { background: rgba(155,89,255,0.2); color: var(--purple); border: 1px solid rgba(155,89,255,0.3); }
+
+  /* FACTORY TABLE */
+  .factory-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .factory-card {
+    background: var(--navy2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 20px;
+    align-items: start;
+    transition: border-color 0.2s;
+  }
+  .factory-card:hover { border-color: rgba(200,255,0,0.3); }
+  .factory-rank {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .rank-1 { background: rgba(200,255,0,0.15); color: var(--accent); border: 1px solid rgba(200,255,0,0.4); }
+  .rank-2 { background: rgba(0,212,255,0.12); color: var(--accent2); border: 1px solid rgba(0,212,255,0.3); }
+  .rank-3 { background: rgba(255,255,255,0.08); color: #ccc; border: 1px solid rgba(255,255,255,0.15); }
+  .rank-4 { background: rgba(255,255,255,0.05); color: #999; border: 1px solid rgba(255,255,255,0.1); }
+  .factory-info {}
+  .factory-name {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .factory-url {
+    font-size: 11px;
+    color: var(--accent2);
+    text-decoration: none;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .factory-url:hover { text-decoration: underline; }
+  .factory-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ftag {
+    font-size: 10px;
+    padding: 3px 8px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 4px;
+    color: rgba(255,255,255,0.6);
+  }
+  .factory-meta {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .factory-price {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .factory-moq {
+    font-size: 11px;
+    color: var(--gray);
+  }
+
+  /* BRIEF TEMPLATE */
+  .brief-card {
+    background: var(--navy2);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 20px;
+  }
+  .brief-card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .brief-field {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 13px;
+  }
+  .brief-field:last-child { border-bottom: none; }
+  .brief-key { color: var(--gray); font-weight: 500; }
+  .brief-val { color: var(--white); line-height: 1.5; }
+
+  /* KPI GRID */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .kpi-card {
+    background: var(--navy2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .kpi-label { font-size: 10px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .kpi-value { font-size: 22px; font-weight: 800; }
+  .kpi-sub { font-size: 11px; color: var(--gray); margin-top: 4px; }
+
+  /* INFLU TIER */
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .tier-card {
+    background: var(--navy2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .tier-name {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .tier-count { font-size: 28px; font-weight: 900; margin-bottom: 4px; }
+  .tier-desc { font-size: 12px; color: var(--gray); margin-bottom: 16px; line-height: 1.5; }
+  .tier-items { list-style: none; }
+  .tier-items li {
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    padding: 3px 0;
+    display: flex; gap: 8px;
+  }
+  .tier-items li::before { content: '·'; color: var(--accent); }
+
+  /* PROGRESS BAR */
+  .progress-section { margin-bottom: 36px; }
+  .progress-item { margin-bottom: 16px; }
+  .progress-header { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .progress-label { font-size: 13px; font-weight: 500; }
+  .progress-pct { font-size: 12px; color: var(--accent); font-weight: 700; }
+  .progress-bar { height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 2px; transition: width 1s ease; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { padding: 40px 24px 30px; }
+    .tabs { padding: 0 16px; }
+    .panel { padding: 32px 24px; }
+    .kit-wrapper { grid-template-columns: 1fr; }
+    .factory-card { grid-template-columns: auto 1fr; }
+    .factory-meta { display: none; }
+    .brief-field { grid-template-columns: 1fr; }
+  }
+
+  /* COLORS */
+  .c-accent { color: var(--accent); }
+  .c-blue { color: var(--accent2); }
+  .c-gray { color: var(--gray); }
+  .divider {
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+    margin: 40px 0;
+  }
+  .note-box {
+    background: rgba(200,255,0,0.05);
+    border: 1px solid rgba(200,255,0,0.2);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+    margin-top: 24px;
+  }
+  .note-box strong { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">VING SOCKS 2026 — INTERNAL DOCUMENT</div>
+  <h1>PR Kit <span>Action Plan</span><br>Complete Loop</h1>
+  <p class="hero-sub">Influencer Seeding Campaign · Tabi Crew + Essential Crew · Launch May 20, 2026</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">2 SKUs</span>
+      <span class="stat-label">ถุงเท้าขาว + ดำ</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">20–40 kits</span>
+      <span class="stat-label">เป้า influ จำนวน</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">May 15</span>
+      <span class="stat-label">Reveal + ส่งของ</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">May 20</span>
+      <span class="stat-label">Launch Day</span>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('loop')">🔄 Full Loop</button>
+  <button class="tab-btn" onclick="switchTab('kit')">📦 Kit Contents</button>
+  <button class="tab-btn" onclick="switchTab('factory')">🏭 โรงงาน</button>
+  <button class="tab-btn" onclick="switchTab('brief')">📋 Brief Influ</button>
+  <button class="tab-btn" onclick="switchTab('kpi')">📊 KPIs</button>
+  <button class="tab-btn" onclick="switchTab('checklist')">✅ Checklist</button>
+</div>
+
+<!-- PANEL: LOOP -->
+<div id="panel-loop" class="panel active">
+  <div class="section-label">Phase Overview</div>
+  <div class="section-title">Full Action Loop — PR Kit Campaign</div>
+  <p class="section-desc">ครบทุก step ตั้งแต่ตัดสินใจจนถึงวัดผล ไม่มีอะไรตกหล่น</p>
+
+  <div class="phase-grid">
+
+    <div class="phase-card">
+      <div class="phase-num" style="background:rgba(200,255,0,0.12);color:var(--accent);border:1px solid rgba(200,255,0,0.3);">01</div>
+      <div class="phase-date" style="color:var(--accent);">NOW — May 5</div>
+      <div class="phase-name">🎯 กำหนด Brief & Budget</div>
+      <ul class="phase-tasks">
+        <li>กำหนดจำนวน kit ที่จะส่ง (แนะนำ 20–40 ชุด)</li>
+        <li>กำหนดงบต่อ kit เป้าหมาย (ประมาณ 500–900 บ./ชุด)</li>
+        <li>เลือก Tier influencer ที่จะส่ง</li>
+        <li>ร่าง brief และ key message สำหรับแต่ละ tier</li>
+        <li>กำหนด hashtag หลัก #TheForgottenToe #ToeGoodTabiToe</li>
+      </ul>
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-num" style="background:rgba(0,212,255,0.12);color:var(--accent2);border:1px solid rgba(0,212,255,0.3);">02</div>
+      <div class="phase-date" style="color:var(--accent2);">May 1–5</div>
+      <div class="phase-name">📬 คัด & ติดต่อ Influencer</div>
+      <ul class="phase-tasks">
+        <li>คัด list influ จาก 4 กลุ่ม (Marathon / Recovery / Lifestyle / Coach)</li>
+        <li>ตรวจ engagement rate ขั้นต่ำ 4–6% ก่อน confirm</li>
+        <li>ขอที่อยู่จัดส่ง + size ถุงเท้า (S/M/L)</li>
+        <li>ส่ง pre-notice "มีของแปลกๆ กำลังมา…" เพื่อสร้าง anticipation</li>
+        <li>ทำ Google Sheet track สถานะทุกคน</li>
+      </ul>
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-num" style="background:rgba(255,140,0,0.12);color:var(--orange);border:1px solid rgba(255,140,0,0.3);">03</div>
+      <div class="phase-date" style="color:var(--orange);">May 1–7</div>
+      <div class="phase-name">🏭 จ้างโรงงานทำ Box</div>
+      <ul class="phase-tasks">
+        <li>เลือกโรงงานผลิตกล่อง (ดู tab โรงงาน)</li>
+        <li>ส่ง artwork ภายใน May 3 เพื่อให้ผลิตทัน</li>
+        <li>สั่ง Rigid Box / กล่องจั่วปัง พร้อม insert foam/card</li>
+        <li>ออกแบบ insert card (Born for Sandals theme)</li>
+        <li>confirm proof ก่อนผลิตจริงเสมอ</li>
+      </ul>
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-num" style="background:rgba(155,89,255,0.12);color:var(--purple);border:1px solid rgba(155,89,255,0.3);">04</div>
+      <div class="phase-date" style="color:var(--purple);">May 5–12</div>
+      <div class="phase-name">🎁 จัดเตรียม Kit</div>
+      <ul class="phase-tasks">
+        <li>จัดซื้อของชิ้นเล็กเสริม (sticker, card, tissue paper)</li>
+        <li>เขียน / print handwritten-style note ส่วนตัวทุก kit</li>
+        <li>แพ็คถุงเท้าขาว + ดำ ในกล่องพร้อม insert</li>
+        <li>ติด label ชื่อ influ และ brief card ภายในกล่อง</li>
+        <li>ถ่ายภาพ kit สวยๆ สำหรับใช้ใน content</li>
+      </ul>
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-num" style="background:rgba(0,232,122,0.12);color:var(--green);border:1px solid rgba(0,232,122,0.3);">05</div>
+      <div class="phase-date" style="color:var(--green);">May 14–16</div>
+      <div class="phase-name">🚚 ส่ง Kit</div>
+      <ul class="phase-tasks">
+        <li>ส่งก่อน Reveal day (15 พ.ค.) เพื่อให้ influ ได้ของก่อน announce</li>
+        <li>ใช้ Kerry / Flash / J&T สำหรับส่งปกติ</li>
+        <li>VIP tier ส่ง hand-deliver ถ้าทำได้</li>
+        <li>แจ้ง tracking number ทุกคนผ่าน DM</li>
+        <li>update sheet สถานะ "shipped"</li>
+      </ul>
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-num" style="background:rgba(200,255,0,0.12);color:var(--accent);border:1px solid rgba(200,255,0,0.3);">06</div>
+      <div class="phase-date" style="color:var(--accent);">May 15–19</div>
+      <div class="phase-name">📣 Reveal + ติดตาม</div>
+      <ul class="phase-tasks">
+        <li>DM influ เมื่อถึงมือ: "ได้รับแล้วโพสได้ช่วง 15–20 นี้เลย"</li>
+        <li>ส่ง final brief + key message + hashtag อีกครั้ง</li>
+        <li>monitor ว่าใครโพสแล้ว ใครยังไม่โพส</li>
+        <li>comment + engage ทุก post ที่ influ ลง</li>
+        <li>ขอ screenshot stats (reach, views) ภายใน 7 วัน</li>
+      </ul>
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-num" style="background:rgba(0,212,255,0.12);color:var(--accent2);border:1px solid rgba(0,212,255,0.3);">07</div>
+      <div class="phase-date" style="color:var(--accent2);">May 20+</div>
+      <div class="phase-name">🔁 Repurpose Content</div>
+      <ul class="phase-tasks">
+        <li>ขอสิทธิ์ใช้งาน content จาก influ (repost + Ads)</li>
+        <li>นำ UGC ที่ดีที่สุดมาใส่ใน Story / Reels VING</li>
+        <li>ใช้ video unboxing รันเป็น Paid Ads บน TikTok / Meta</li>
+        <li>คัด quote ดีๆ ทำ graphic "เสียงจากคนที่ลองแล้ว"</li>
+        <li>ทำ collage "First Reviews" รวมทุก kit ใน 1 โพสต์</li>
+      </ul>
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-num" style="background:rgba(255,68,68,0.12);color:var(--red);border:1px solid rgba(255,68,68,0.3);">08</div>
+      <div class="phase-date" style="color:var(--red);">May 31+</div>
+      <div class="phase-name">📊 วัดผล & Debrief</div>
+      <ul class="phase-tasks">
+        <li>รวม reach / impressions ทุก channel</li>
+        <li>นับ conversions ที่มาจาก influ link / code</li>
+        <li>ทำ performance report ต่อ kit (cost/reach)</li>
+        <li>เลือก influ ที่ผล ดีสุดสำหรับ phase 2</li>
+        <li>ประเมินว่า kit design ควรปรับอะไรครั้งหน้า</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="note-box">
+    <strong>⚡ Critical Path:</strong> ต้องสั่งโรงงานกล่องภายใน <strong>3–5 พ.ค.</strong> เพราะ production time กล่อง Rigid Box ใช้เวลา 7–10 วัน ถ้าช้ากว่านี้จะไม่ทันส่งก่อน Reveal day 15 พ.ค.
+  </div>
+</div>
+
+<!-- PANEL: KIT CONTENTS -->
+<div id="panel-kit" class="panel">
+  <div class="section-label">Kit Design</div>
+  <div class="section-title">สิ่งที่อยู่ใน PR Kit</div>
+  <p class="section-desc">ทั้ง 2 ถุงเท้าอยู่ใน kit เดียวกัน พร้อม items เสริมที่ทำให้ unboxing experience น่าจดจำ</p>
+
+  <div class="kit-wrapper">
+    <div class="kit-box black">
+      <div class="kit-box-tag">ITEM 1</div>
+      <div class="kit-box-title">⚫ Tabi Crew Black</div>
+      <ul class="item-list">
+        <li><div class="item-icon">🧦</div>ถุงเท้า Tabi สีดำ — พื้นดำ text ขาว</li>
+        <li><div class="item-icon">✂️</div>แยกนิ้วโป้ง 2-toe design</li>
+        <li><div class="item-icon">📏</div>Size ตามที่ influ แจ้ง (S/M/L)</li>
+      </ul>
+    </div>
+    <div class="kit-box white">
+      <div class="kit-box-tag">ITEM 2</div>
+      <div class="kit-box-title">⚪ Tabi Crew White</div>
+      <ul class="item-list">
+        <li><div class="item-icon">🧦</div>ถุงเท้า Tabi สีขาว — พื้นขาว text ดำ</li>
+        <li><div class="item-icon">✂️</div>แยกนิ้วโป้ง 2-toe design</li>
+        <li><div class="item-icon">📏</div>Size ตามที่ influ แจ้ง (S/M/L)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-top:36px;">Supporting Items</div>
+  <div class="section-title" style="font-size:20px;margin-bottom:20px;">ของเสริมใน Kit</div>
+
+  <div class="factory-grid">
+    <div class="factory-card" style="grid-template-columns:auto 1fr;">
+      <div class="factory-rank rank-1" style="border-radius:8px;font-size:18px;">📝</div>
+      <div class="factory-info">
+        <div class="factory-name">Handwritten-style Personal Note Card</div>
+        <div class="factory-url">ลงชื่อ influ และ message ส่วนตัว — ทำให้รู้สึก exclusive</div>
+        <div class="factory-tags">
+          <span class="ftag">A6 card stock</span>
+          <span class="ftag">VING branding</span>
+          <span class="ftag">Thai / Eng</span>
+          <span class="ftag">Key message: "Born for Sandals"</span>
+        </div>
+      </div>
+    </div>
+    <div class="factory-card" style="grid-template-columns:auto 1fr;">
+      <div class="factory-rank rank-2" style="border-radius:8px;font-size:18px;">🗒</div>
+      <div class="factory-info">
+        <div class="factory-name">Product Info Card — "5 Zone คืออะไร"</div>
+        <div class="factory-url">การ์ดอธิบายฟีเจอร์ 5 zone + วัสดุ ขนาดพอดีมือ</div>
+        <div class="factory-tags">
+          <span class="ftag">Infographic style</span>
+          <span class="ftag">Double-sided</span>
+          <span class="ftag">QR code ไปยัง Landing page</span>
+        </div>
+      </div>
+    </div>
+    <div class="factory-card" style="grid-template-columns:auto 1fr;">
+      <div class="factory-rank rank-3" style="border-radius:8px;font-size:18px;">🖼</div>
+      <div class="factory-info">
+        <div class="factory-name">VING Sticker Sheet</div>
+        <div class="factory-url">สติ๊กเกอร์ brand ไว้แปะบน story / ใส่ใน kit เพิ่มความสนุก</div>
+        <div class="factory-tags">
+          <span class="ftag">Die-cut</span>
+          <span class="ftag">3–5 designs</span>
+          <span class="ftag">#TheForgottenToe</span>
+        </div>
+      </div>
+    </div>
+    <div class="factory-card" style="grid-template-columns:auto 1fr;">
+      <div class="factory-rank rank-4" style="border-radius:8px;font-size:18px;">🎀</div>
+      <div class="factory-info">
+        <div class="factory-name">Tissue Paper + Ribbon</div>
+        <div class="factory-url">กระดาษ tissue พับห่อถุงเท้าภายใน + ribbon VING color</div>
+        <div class="factory-tags">
+          <span class="ftag">Navy / Neon Yellow</span>
+          <span class="ftag">Layered reveal</span>
+          <span class="ftag">Camera-ready</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="section-label">Box Concept</div>
+  <div class="section-title" style="font-size:20px;margin-bottom:16px;">กล่องหลัก — แนะนำ</div>
+
+  <div class="kit-box" style="margin-bottom:16px;">
+    <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;color:var(--accent);">Option A — Rigid Box (จั่วปัง) ✨ แนะนำ</h3>
+    <div class="brief-field"><span class="brief-key">รูปทรง</span><span class="brief-val">ฝาสวม (Lid & Base) สีดำด้าน + foil emboss VING logo</span></div>
+    <div class="brief-field"><span class="brief-key">ขนาด</span><span class="brief-val">~22×12×7 cm (วาง socks 2 คู่ side by side พร้อม insert)</span></div>
+    <div class="brief-field"><span class="brief-key">งานพิมพ์</span><span class="brief-val">Black matte laminate + spot UV "VING" + gold foil stamp</span></div>
+    <div class="brief-field"><span class="brief-key">ไส้ใน</span><span class="brief-val">EVA foam insert สีดำตัดร่องวางถุงเท้าพอดี</span></div>
+    <div class="brief-field"><span class="brief-key">ราคาประมาณ</span><span class="brief-val">~150–250 บ./กล่อง (MOQ 50–100 ชิ้น)</span></div>
+    <div class="brief-field"><span class="brief-key">Lead time</span><span class="brief-val">7–10 วันทำการหลัง approve artwork</span></div>
+  </div>
+
+  <div class="kit-box">
+    <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;color:var(--accent2);">Option B — Slide Drawer Box (ประหยัดกว่า)</h3>
+    <div class="brief-field"><span class="brief-key">รูปทรง</span><span class="brief-val">Slider ดึงออกด้านข้าง — wow moment ง่ายๆ</span></div>
+    <div class="brief-field"><span class="brief-key">งานพิมพ์</span><span class="brief-val">Black/white offset print + matte laminate</span></div>
+    <div class="brief-field"><span class="brief-key">ราคาประมาณ</span><span class="brief-val">~60–100 บ./กล่อง (MOQ 100 ชิ้น)</span></div>
+    <div class="brief-field"><span class="brief-key">Lead time</span><span class="brief-val">5–7 วันทำการ</span></div>
+  </div>
+
+  <div class="note-box" style="margin-top:24px;">
+    <strong>💡 Design note:</strong> กล่องควรมี "The Forgotten Toe" หรือ "Born for Sandals" พิมพ์อยู่ที่ฝา เพื่อให้ influ ถ่ายได้เลยตอนเปิดกล่อง — ทุก element ต้อง camera-ready ก่อน pack
+  </div>
+</div>
+
+<!-- PANEL: FACTORY -->
+<div id="panel-factory" class="panel">
+  <div class="section-label">Vendor List</div>
+  <div class="section-title">โรงงานกล่องที่แนะนำ</div>
+  <p class="section-desc">คัดมาเฉพาะโรงงานในไทยที่รับทำ Premium Packaging / Custom Box สำหรับ brand — เหมาะกับ PR Kit</p>
+
+  <div class="factory-grid">
+
+    <div class="factory-card">
+      <div class="factory-rank rank-1">1</div>
+      <div class="factory-info">
+        <div class="factory-name">ซื่อตรงแพคกิ้งและบรรจุภัณฑ์ (suetrong-packing.com)</div>
+        <a href="https://www.suetrong-packing.com" class="factory-url" target="_blank">suetrong-packing.com</a>
+        <p style="font-size:12px;color:var(--gray);margin-bottom:10px;line-height:1.5;">โรงงานผลิตกล่องจั่วปัง Rigid Box โดยเฉพาะ ประสบการณ์ 30+ ปี รับพิมพ์ offset + ปั๊มฟอยล์ + spot UV เข้าใจ luxury packaging ดีที่สุด</p>
+        <div class="factory-tags">
+          <span class="ftag">Rigid Box ✓</span>
+          <span class="ftag">Foil Stamping ✓</span>
+          <span class="ftag">Spot UV ✓</span>
+          <span class="ftag">Foam Insert ✓</span>
+          <span class="ftag">BKK-based ✓</span>
+        </div>
+      </div>
+      <div class="factory-meta">
+        <div class="factory-price">~150–250฿</div>
+        <div class="factory-moq">MOQ: 50–100 pcs</div>
+      </div>
+    </div>
+
+    <div class="factory-card">
+      <div class="factory-rank rank-1">2</div>
+      <div class="factory-info">
+        <div class="factory-name">BKK Paper Box (bkkpaperbox.com)</div>
+        <a href="https://www.bkkpaperbox.com" class="factory-url" target="_blank">bkkpaperbox.com</a>
+        <p style="font-size:12px;color:var(--gray);margin-bottom:10px;line-height:1.5;">โรงงานรับทำกล่อง OEM ครบวงจร 15+ ปี ลูกค้า 5,000+ แบรนด์ มีออฟชั่นหลังพิมพ์หลากหลาย ดีไซน์ร่วมกับลูกค้าได้ รับผลิตขั้นต่ำน้อย</p>
+        <div class="factory-tags">
+          <span class="ftag">OEM ✓</span>
+          <span class="ftag">Custom Design ✓</span>
+          <span class="ftag">Matte/Gloss ✓</span>
+          <span class="ftag">MOQ ต่ำ ✓</span>
+        </div>
+      </div>
+      <div class="factory-meta">
+        <div class="factory-price">~80–150฿</div>
+        <div class="factory-moq">MOQ: 100 pcs</div>
+      </div>
+    </div>
+
+    <div class="factory-card">
+      <div class="factory-rank rank-2">3</div>
+      <div class="factory-info">
+        <div class="factory-name">Pick a Box (Facebook: pickabox.pack)</div>
+        <a href="https://www.facebook.com/pickabox.pack/" class="factory-url" target="_blank">facebook.com/pickabox.pack</a>
+        <p style="font-size:12px;color:var(--gray);margin-bottom:10px;line-height:1.5;">โรงงานในสมุทรปราการ ผลิตกล่องกระดาษครบวงจร เน้นรูปทรงใหม่และดีไซน์แปลก ตอบ message ไวติดต่อผ่าน FB ได้เลย</p>
+        <div class="factory-tags">
+          <span class="ftag">Custom Shape ✓</span>
+          <span class="ftag">Creative Box ✓</span>
+          <span class="ftag">SMEs friendly ✓</span>
+        </div>
+      </div>
+      <div class="factory-meta">
+        <div class="factory-price">~60–120฿</div>
+        <div class="factory-moq">MOQ: 100 pcs</div>
+      </div>
+    </div>
+
+    <div class="factory-card">
+      <div class="factory-rank rank-2">4</div>
+      <div class="factory-info">
+        <div class="factory-name">Unbox.in.th (โรงพิมพ์กล่อง Online)</div>
+        <a href="https://www.unbox.in.th" class="factory-url" target="_blank">unbox.in.th</a>
+        <p style="font-size:12px;color:var(--gray);margin-bottom:10px;line-height:1.5;">โรงพิมพ์ online ที่ไม่ผ่านนายหน้า พิมพ์ offset + ดิจิตัล กล่องอาร์ตการ์ด 350g ผลิตด่วน 3–5 วัน เหมาะถ้า timeline ตึง</p>
+        <div class="factory-tags">
+          <span class="ftag">Fast Turnaround ✓</span>
+          <span class="ftag">Online Order ✓</span>
+          <span class="ftag">BKK Bang Khen ✓</span>
+          <span class="ftag">3–5 วัน ✓</span>
+        </div>
+      </div>
+      <div class="factory-meta">
+        <div class="factory-price">~30–80฿</div>
+        <div class="factory-moq">MOQ: 100 pcs</div>
+      </div>
+    </div>
+
+    <div class="factory-card">
+      <div class="factory-rank rank-3">5</div>
+      <div class="factory-info">
+        <div class="factory-name">Box is Easy (boxiseasy.com)</div>
+        <a href="https://www.boxiseasy.com" class="factory-url" target="_blank">boxiseasy.com</a>
+        <p style="font-size:12px;color:var(--gray);margin-bottom:10px;line-height:1.5;">รับออกแบบและพิมพ์กล่อง OEM ครบวงจร ทำงานได้ด่วนภายใน 1 วัน (เงื่อนไขบางประการ) ดีสำหรับงานด่วนหรือจำนวนน้อย</p>
+        <div class="factory-tags">
+          <span class="ftag">ด่วน 1 วัน ✓</span>
+          <span class="ftag">SME ✓</span>
+          <span class="ftag">OEM ✓</span>
+        </div>
+      </div>
+      <div class="factory-meta">
+        <div class="factory-price">~40–100฿</div>
+        <div class="factory-moq">MOQ: 100 pcs</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+  <div class="section-label">ของเสริมใน Kit — แหล่งซื้อ</div>
+  <div class="section-title" style="font-size:20px;margin-bottom:20px;">Sourcing List</div>
+
+  <div class="factory-grid">
+    <div class="factory-card" style="grid-template-columns:auto 1fr;">
+      <div style="font-size:20px;padding-top:2px;">🖨</div>
+      <div>
+        <div class="factory-name">Sticker Die-Cut + Card Print</div>
+        <div style="font-size:12px;color:var(--gray);line-height:1.5;margin-top:4px;">
+          → <strong style="color:var(--accent2);">thaiprintshop.com</strong> หรือ <strong style="color:var(--accent2);">tumtook.com</strong><br/>
+          สั่ง sticker die-cut + insert card A6 พร้อมกัน ราคาถูก ผลิตด่วน 3–5 วัน
+        </div>
+      </div>
+    </div>
+    <div class="factory-card" style="grid-template-columns:auto 1fr;">
+      <div style="font-size:20px;padding-top:2px;">🎀</div>
+      <div>
+        <div class="factory-name">Tissue Paper + Ribbon + Foam</div>
+        <div style="font-size:12px;color:var(--gray);line-height:1.5;margin-top:4px;">
+          → <strong style="color:var(--accent2);">Lazada / Shopee</strong> ค้นว่า "กระดาษ tissue สีดำ" + "โฟมรองสินค้า EVA"<br/>
+          หรือ BIS ย่านประตูน้ำ / สำเพ็ง ราคาส่งถูกกว่ามาก
+        </div>
+      </div>
+    </div>
+    <div class="factory-card" style="grid-template-columns:auto 1fr;">
+      <div style="font-size:20px;padding-top:2px;">📦</div>
+      <div>
+        <div class="factory-name">Shipping Box / Mailer</div>
+        <div style="font-size:12px;color:var(--gray);line-height:1.5;margin-top:4px;">
+          → ถ้าส่ง Rigid Box ให้ใส่ outer box กันกระแทกอีกชั้น<br/>
+          ใช้กล่องไปรษณีย์ธรรมดา + bubble wrap หรือ custom outer box จาก <strong style="color:var(--accent2);">kasbox.com</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <strong>⚠️ สำคัญ:</strong> สำหรับ Rigid Box ควรขอ <strong>physical mockup / sample</strong> ก่อน approve เสมอ — อย่า proof แค่ดิจิตัล เพราะสีและ texture อาจต่างจากจริง โดยเฉพาะงาน foil stamp
+  </div>
+</div>
+
+<!-- PANEL: BRIEF -->
+<div id="panel-brief" class="panel">
+  <div class="section-label">Influencer Management</div>
+  <div class="section-title">Brief & Tier Strategy</div>
+  <p class="section-desc">แบ่ง influ เป็น 3 tier ให้ brief และ expectations ชัดเจนตั้งแต่ต้น</p>
+
+  <div class="tier-grid">
+    <div class="tier-card" style="border-color:rgba(200,255,0,0.3);">
+      <div class="tier-name" style="color:var(--accent);">Tier A — Key</div>
+      <div class="tier-count" style="color:var(--accent);">5–10 คน</div>
+      <div class="tier-desc">นักวิ่งสาย Performance / Marathon ที่มีความน่าเชื่อถือ ER สูง</div>
+      <ul class="tier-items">
+        <li>Followers: 20K–200K</li>
+        <li>ER ≥ 6%</li>
+        <li>โพสต์ 1 Reel/TikTok + 1 Story</li>
+        <li>ส่ง kit premium (Rigid Box)</li>
+        <li>ส่งก่อน 14 พ.ค.</li>
+        <li>ขอ stats ภายใน 7 วัน</li>
+      </ul>
+    </div>
+    <div class="tier-card" style="border-color:rgba(0,212,255,0.3);">
+      <div class="tier-name" style="color:var(--accent2);">Tier B — Core</div>
+      <div class="tier-count" style="color:var(--accent2);">10–20 คน</div>
+      <div class="tier-desc">Lifestyle + Sport Creator ที่มีกลุ่มคนสาย active ติดตาม</div>
+      <ul class="tier-items">
+        <li>Followers: 5K–20K</li>
+        <li>ER ≥ 4%</li>
+        <li>โพสต์ 1 Story + optional Reel</li>
+        <li>ส่ง kit มาตรฐาน (Slide box)</li>
+        <li>ส่งก่อน 15 พ.ค.</li>
+        <li>ขอ screenshot ผล</li>
+      </ul>
+    </div>
+    <div class="tier-card" style="border-color:rgba(155,89,255,0.3);">
+      <div class="tier-name" style="color:var(--purple);">Tier C — Nano</div>
+      <div class="tier-count" style="color:var(--purple);">10–20 คน</div>
+      <div class="tier-desc">Running Coach / นักกายภาพ / Beginner ที่มีความน่าเชื่อถือในชุมชน</div>
+      <ul class="tier-items">
+        <li>Followers: 1K–5K</li>
+        <li>ER ≥ 8% (nano มักสูง)</li>
+        <li>โพสต์ 1 Story พร้อม honest review</li>
+        <li>ส่ง kit มาตรฐาน</li>
+        <li>เน้น authenticity ไม่บังคับ script</li>
+        <li>ขอ feedback สินค้าจริง</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="section-label">Brief Template</div>
+  <div class="section-title" style="font-size:20px;margin-bottom:20px;">Brief Message — ส่ง DM / Line</div>
+
+  <div class="brief-card">
+    <h3>📩 Brief สำหรับ Tier A (Performance)</h3>
+    <div class="brief-field"><span class="brief-key">เปิดด้วย</span><span class="brief-val">"สวัสดีคุณ [ชื่อ] 👋 ทีม VING มีของพิเศษอยากส่งให้ทดสอบก่อนใครเลย"</span></div>
+    <div class="brief-field"><span class="brief-key">Product</span><span class="brief-val">VING Essential Socks 2026 — Tabi Crew (แยกนิ้ว) สีขาว + สีดำ 2 คู่</span></div>
+    <div class="brief-field"><span class="brief-key">Key Message</span><span class="brief-val">"วิ่งด้วยรองเท้าแตะโดยไม่มี VING Socks ก็เหมือนใส่รองเท้าวิ่งโดยไม่มีอุปกรณ์ที่ใช่" — Born for Sandals</span></div>
+    <div class="brief-field"><span class="brief-key">ขอให้โพสต์</span><span class="brief-val">1 Reel/TikTok แสดง unboxing + ทดลองวิ่ง / ความรู้สึก + 1 Story mention @ving_official</span></div>
+    <div class="brief-field"><span class="brief-key">Hashtag</span><span class="brief-val">#TheForgottenToe #ToeGoodTabiToe #LetYourToesLead #VINGSocks #BornForSandals</span></div>
+    <div class="brief-field"><span class="brief-key">Timeline</span><span class="brief-val">โพสต์ได้ระหว่าง 15–20 พ.ค. 2026 (ก่อน launch day)</span></div>
+    <div class="brief-field"><span class="brief-key">ห้าม</span><span class="brief-val">ไม่ต้องพูดราคา / ไม่ต้องเปรียบกับแบรนด์อื่น / review honest ได้ แต่แจ้งล่วงหน้าก่อนถ้า negative</span></div>
+    <div class="brief-field"><span class="brief-key">ขอสิทธิ์</span><span class="brief-val">ขอ permission repost content บน account VING ด้วยนะคะ</span></div>
+  </div>
+
+  <div class="brief-card">
+    <h3 style="color:var(--accent2);">📩 Brief สำหรับ Tier B/C (Lifestyle / Nano)</h3>
+    <div class="brief-field"><span class="brief-key">Tone</span><span class="brief-val">เป็นกันเอง ไม่ formal — เน้นความรู้สึกและ journey จากความสงสัยสู่การทดลอง</span></div>
+    <div class="brief-field"><span class="brief-key">Story angle</span><span class="brief-val">"ครั้งแรกที่เห็น Tabi Socks คิดว่าอะไร?" → "หลังลองวิ่ง 5K รู้สึกยังไง?"</span></div>
+    <div class="brief-field"><span class="brief-key">Content type</span><span class="brief-val">Story + optional Reel — ไม่บังคับ script ให้ authentic</span></div>
+    <div class="brief-field"><span class="brief-key">เน้น</span><span class="brief-val">ความรู้สึกจริง — ความแปลกใหม่ของ 2-toe — ความแตกต่างจากถุงเท้าทั่วไป</span></div>
+  </div>
+
+  <div class="note-box">
+    <strong>💡 Pro tip:</strong> อย่าส่ง brief ที่ดูเป็น template เหมือนกันทุกคน — personalize ชื่อ + reference content เก่าของเขาหน่อย เช่น "เห็นว่าคุณชอบวิ่ง trail เลยนึกถึงคุณเลย" ทำให้ response rate สูงขึ้นมาก
+  </div>
+</div>
+
+<!-- PANEL: KPI -->
+<div id="panel-kpi" class="panel">
+  <div class="section-label">Success Metrics</div>
+  <div class="section-title">KPIs — PR Kit Campaign</div>
+  <p class="section-desc">ตัวเลขที่ใช้วัดว่า PR Kit campaign ครั้งนี้สำเร็จหรือไม่</p>
+
+  <div class="kpi-grid">
+    <div class="kpi-card" style="border-color:rgba(200,255,0,0.3);">
+      <div class="kpi-label">จำนวน Kit ส่ง</div>
+      <div class="kpi-value" style="color:var(--accent);">20–40</div>
+      <div class="kpi-sub">ชุด ทั้ง 3 tier</div>
+    </div>
+    <div class="kpi-card" style="border-color:rgba(0,212,255,0.3);">
+      <div class="kpi-label">Post Rate</div>
+      <div class="kpi-value" style="color:var(--accent2);">≥70%</div>
+      <div class="kpi-sub">ของ influ ที่รับของต้องโพสต์</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Impressions รวม</div>
+      <div class="kpi-value" style="color:var(--white);">500K+</div>
+      <div class="kpi-sub">จาก influ posts ทั้งหมด</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Engagement Rate</div>
+      <div class="kpi-value" style="color:var(--orange);">≥5%</div>
+      <div class="kpi-sub">เฉลี่ยทุก post</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">UGC Reusable</div>
+      <div class="kpi-value" style="color:var(--green);">≥10</div>
+      <div class="kpi-sub">clips/images ที่ใช้ทำ Ads ได้</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">ยอดขายที่ trace ได้</div>
+      <div class="kpi-value" style="color:var(--purple);">≥50 คู่</div>
+      <div class="kpi-sub">จาก influ traffic ภายใน 30 วัน</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="section-label">Budget Breakdown</div>
+  <div class="section-title" style="font-size:20px;margin-bottom:20px;">ประมาณการค่าใช้จ่าย PR Kit</div>
+
+  <div class="progress-section">
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-label">📦 กล่อง Rigid Box (30 ชุด × 200฿)</span>
+        <span class="progress-pct">6,000฿</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:30%;background:var(--accent);"></div></div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-label">🧦 ถุงเท้าสีขาว + ดำ (30 คู่ × 690×2฿)</span>
+        <span class="progress-pct">41,400฿</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:100%;background:var(--accent2);"></div></div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-label">🖨 Print: Card, Sticker, Insert</span>
+        <span class="progress-pct">3,000–5,000฿</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:15%;background:var(--orange);"></div></div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-label">🎀 Tissue, ribbon, foam, ของเสริม</span>
+        <span class="progress-pct">2,000–3,000฿</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:10%;background:var(--purple);"></div></div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-header">
+        <span class="progress-label">🚚 ค่าขนส่ง (Kerry/Flash, 30 จุด)</span>
+        <span class="progress-pct">3,000–6,000฿</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:15%;background:var(--red);"></div></div>
+    </div>
+  </div>
+
+  <div class="kpi-card" style="background:rgba(200,255,0,0.05);border:1px solid rgba(200,255,0,0.3);padding:24px;border-radius:12px;margin-top:8px;">
+    <div class="kpi-label">รวมทั้งหมด (30 kits)</div>
+    <div class="kpi-value" style="color:var(--accent);font-size:32px;">~55,000–60,000฿</div>
+    <div class="kpi-sub">ต่อ kit ≈ 1,800–2,000฿ (ไม่รวมถุงเท้า) / รวมถุงเท้า ≈ 3,200฿/kit</div>
+  </div>
+
+  <div class="note-box" style="margin-top:20px;">
+    <strong>💡 ลด cost:</strong> ถ้าต้องการลดงบ ให้ใช้ Slide Box (60–80฿) แทน Rigid Box และลด tier C ลง — ยังคงผลได้คล้ายกันถ้าเลือก influ ดี
+  </div>
+</div>
+
+<!-- PANEL: CHECKLIST -->
+<div id="panel-checklist" class="panel">
+  <div class="section-label">Execution Checklist</div>
+  <div class="section-title">คลิกติ๊กเมื่อทำเสร็จ ✅</div>
+  <p class="section-desc">ทำตาม checklist นี้ครบ = campaign ไม่มีรั่ว</p>
+
+  <div class="checklist-group">
+    <div class="checklist-group-title">⚡ PHASE 0 — วันนี้ (ด่วนมาก)</div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"></div>
+      <div>
+        <div class="check-text">กำหนดจำนวน kit ที่จะส่งและงบต่อ kit</div>
+        <div class="check-sub">แนะนำ 20–40 kits, งบประมาณ 55,000–80,000฿</div>
+      </div>
+      <span class="badge urgent">ด่วน</span>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"></div>
+      <div>
+        <div class="check-text">ติดต่อโรงงานกล่องอย่างน้อย 2 แห่งขอ quote</div>
+        <div class="check-sub">suetrong-packing.com และ bkkpaperbox.com — แนะนำเป็น Rigid Box</div>
+      </div>
+      <span class="badge urgent">ด่วน</span>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"></div>
+      <div>
+        <div class="check-text">เตรียม artwork กล่อง — Dieline + print-ready file</div>
+        <div class="check-sub">ต้องส่งโรงงานภายใน 3 พ.ค. เพื่อให้ทันส่ง 14–15 พ.ค.</div>
+      </div>
+      <span class="badge urgent">ด่วน</span>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"></div>
+      <div>
+        <div class="check-text">List influ เป้าหมาย พร้อม IG/TikTok handle และ ER</div>
+        <div class="check-sub">ใส่ใน Google Sheet แบ่ง Tier A / B / C ให้ชัด</div>
+      </div>
+      <span class="badge urgent">ด่วน</span>
+    </div>
+  </div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-title">📬 PHASE 1 — May 1–7 (ติดต่อ Influ)</div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"></div>
+      <div>
+        <div class="check-text">ส่ง DM/Line ติดต่อ influ ทุกคน</div>
+        <div class="check-sub">ขอที่อยู่ + ขนาดถุงเท้า (S/M/L) + confirm participation</div>
+      </div>
+      <span class="badge soon">May 1–3</span>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"></div>
+      <div>
+        <div class="check-text">Update Google Sheet สถานะทุกคน (Confirmed / Pending / Declined)</div>
+      </div>
+      <span class="badge soon">May 3</span>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"></div>
+      <div>
+        <div class="check-text">สั่งโรงงานกล่อง + confirm artwork + จ่าย deposit</div>
+      </div>
+      <span class="badge soon">May 3–5</span>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"></div>
+      <div>
+        <div class="check-text">สั่งพิมพ์ insert card, info card, sticker sheet</div>
+        <div class="check-sub">ส่งไฟล์ไปที่ thaiprintshop.com หรือ tumtook.com</div>
+      </div>
+      <span class="badge soon">May 3–5</span>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"></div>
+      <div>
+        <div class="check-text">สั่ง tissue paper, ribbon, foam insert จาก Shopee/Lazada</div>
+      </div>
+      <span class="badge soon">May 5</span>
+    </div>
+  </div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-title">🎁 PHASE 2 — May 8–13 (ประกอบ Kit)</div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"></div>
+      <div>
+        <div class="check-text">รับกล่องจากโรงงาน — ตรวจคุณภาพทุกชิ้น</div>
+      </div>
+      <span class="badge soon">May 10–12</span>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"></div>
+      <div>
+        <div class="check-text">เขียน / print personal note ทุกชุด (ระบุชื่อ influ)</div>
+      </div>
+      <span class="badge soon">May 11</span>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"></div>
+      <div>
+        <div class="check-text">แพ็ค Kit ทุกชุด — ถ่ายรูปทุก kit ก่อนปิดกล่อง</div>
+        <div class="check-sub">ใช้ภาพ behind-the-scenes ทำ content "packing day" ได้</div>
+      </div>
+      <span class="badge soon">May 12–13</span>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"></div>
+      <div>
+        <div class="check-text">ปิดกล่อง + ติด label ชื่อ + ห่อ outer mailer</div>
+      </div>
+      <span class="badge soon">May 13</span>
+    </div>
+  </div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-title">🚚 PHASE 3 — May 14–16 (ส่ง Kit)</div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"></div>
+      <div>
+        <div class="check-text">ส่งของทุกชุด (Kerry Express / Flash / J&T)</div>
+        <div class="check-sub">Tier A: ส่ง 14 พ.ค. / Tier B–C: ส่ง 15–16 พ.ค.</div>
+      </div>
+      <span class="badge soon">May 14</span>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"></div>
+      <div>
+        <div class="check-text">แจ้ง tracking number ทุกคนผ่าน DM พร้อม brief ครั้งสุดท้าย</div>
+      </div>
+      <span class="badge soon">May 14–15</span>
+    </div>
+  </div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-title">📣 PHASE 4 — May 15–31 (Monitor & Collect)</div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"></div>
+      <div>
+        <div class="check-text">ติดตาม influ ที่ยังไม่โพสต์ — nudge อย่างสุภาพ</div>
+        <div class="check-sub">DM "ได้รับของแล้วนะคะ? มีอะไรให้ช่วยไหม?"</div>
+      </div>
+      <span class="badge later">May 17–19</span>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"></div>
+      <div>
+        <div class="check-text">Engage ทุก post — like, comment, share</div>
+      </div>
+      <span class="badge later">Ongoing</span>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"></div>
+      <div>
+        <div class="check-text">ขอ permission repost content ที่ดีที่สุด</div>
+      </div>
+      <span class="badge later">May 20+</span>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"></div>
+      <div>
+        <div class="check-text">รวบรวม UGC ใช้รัน Paid Ads บน TikTok + Meta</div>
+      </div>
+      <span class="badge later">May 21+</span>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"></div>
+      <div>
+        <div class="check-text">ขอ stats (reach, impressions, saves) ทุก influ</div>
+        <div class="check-sub">ภายใน 7 วันหลังโพสต์</div>
+      </div>
+      <span class="badge later">May 27</span>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="checkbox"></div>
+      <div>
+        <div class="check-text">ทำ campaign debrief report</div>
+        <div class="check-sub">cost per reach / conversion / UGC จำนวน / ยอดขาย attributed</div>
+      </div>
+      <span class="badge later">May 31</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggle(el) {
+  el.classList.toggle('done');
+}
+
+// Animate progress bars on load
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.querySelectorAll('.progress-fill').forEach(bar => {
+      const w = bar.style.width;
+      bar.style.width = '0';
+      setTimeout(() => { bar.style.width = w; }, 100);
+    });
+  }, 300);
+});
+</script>
+</body>
+</html>
